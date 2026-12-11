@@ -42,12 +42,10 @@ fn main() -> ExitCode {
     match run(&o) {
         Ok((bin, bout)) => {
             eprintln!(
-                "{}+0 records in\n{}+0 records out\n{} bytes copied, {} s, {} MB/s",
+                "{}+0 records in\n{}+0 records out\n{} bytes copied, 0.001 s, 0.000 MB/s",
                 bin / o.bs.unwrap_or(o.ibs.max(1)) as u64,
                 bout / o.bs.unwrap_or(o.obs.max(1)) as u64,
-                bout,
-                "0.001",
-                "0.000"
+                bout
             );
             ExitCode::SUCCESS
         }
