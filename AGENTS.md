@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - dd(1)-compatible low-level file copy with if/of/bs/count/seek/skip operands
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dd-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
