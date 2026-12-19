@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dd-maintenance
-description: Maintain SigmaOS-dd (system): dd(1)-compatible low-level file copy with if/of/bs/count/seek/skip operands
+description: "Maintain SigmaOS-dd (system): dd(1)-compatible low-level file copy with if/of/bs/count/seek/skip operands"
 ---
 
 # SigmaOS-dd Maintenance & Parity Skill
