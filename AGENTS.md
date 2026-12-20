@@ -22,7 +22,26 @@ cargo fmt --check
 
 ## Component notes
 
-- dd(1)-compatible low-level file copy with if/of/bs/count/seek/skip operands
+- dd(1)-compatible low-level file copy: faithful port of GNU coreutils
+  9.4 dd.c — scanargs operand parser (if/of/conv/iflag/oflag/status/
+  ibs/obs/bs/cbs/skip|iseek/seek|oseek/count with xstrtoumax suffixes
+  bcEGkKMPQRTwYZ0 + B/iB two-suffix rule + recursive 'NxM' multipliers
+  and the "0x zero multiplier" warning), EBCDIC/ASCII translation
+  tables, conv={ascii,ebcdic,ibm,block,unblock,lcase,ucase,sparse,
+  swab,noerror,nocreat,excl,notrunc,sync,fdatasync,fsync}, iflag/oflag
+  symbol tables with private flag bits disjoint from O_*, iread/
+  iread_fullblock/iwrite with O_DIRECT EINVAL workaround and sparse
+  lseek, skip() lseek→SEEK_END→read fallback, conv=block/unblock
+  record padding, swab carry byte, SIGINT/SIGUSR1(stats) handlers,
+  human_readable stats (integer fast path + float fallback),
+  status={none,noxfer,progress}, fd_reopen dup2-onto-0/1 semantics,
+  output O_RDWR→O_WRONLY fallback + seek ftruncate, conv=excl/
+  nocreat/notrunc open flags.
+- Divergence: cleanup() skips the final close(0)/close(1) — unobservable
+  in the CLI (process exits immediately) but keeps run() usable
+  in-process for tests.
+- Differential contract: stdout/stderr(minus xfer timing)/exit +
+  output-file bytes byte-identical to GNU dd 9.4.
 
 ## Repository Skill
 

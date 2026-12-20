@@ -18,6 +18,7 @@ name = "dd"
 path = "src/main.rs"
 
 [dependencies]
+libc = "0.2.192"
 
 [dev-dependencies]
 pretty_assertions = "1.4"
