@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dd
+- Provides:  `dd`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
