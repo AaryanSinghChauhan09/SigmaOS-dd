@@ -6,6 +6,7 @@ rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
 description = "dd(1)-compatible low-level file copy with if/of/bs/count/seek/skip operands"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-dd"
 publish = false
 
 [lib]
